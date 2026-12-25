@@ -1,0 +1,6 @@
+{
+  "name": "E-mail Spam & Phishing Detection Deck",
+  "description": "An interactive 7-slide Network Security Seminar presentation featuring a multi-stage filtering inspector and live Cisco Packet Tracer simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

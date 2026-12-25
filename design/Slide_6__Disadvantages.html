@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="w-[1280px] h-[720px] bg-white flex flex-col justify-between p-12 box-border overflow-hidden">
+    <header class="flex items-center justify-between border-b border-slate-200 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold tracking-wide uppercase">Limitations &amp; Challenges</span>
+        <span class="text-slate-500 text-sm font-medium">E-mail Spam &amp; Phishing Detection System</span>
+      </div>
+      <span class="mono text-sm font-medium text-slate-500">06 / 07 · DISADVANTAGE</span>
+    </header>
+
+    <main class="grid grid-cols-12 gap-10 items-center my-auto">
+      <div class="col-span-6 flex flex-col gap-4">
+        <h2 class="text-3xl font-bold text-slate-900">Disadvantages &amp; Operational Trade-offs</h2>
+        <ul class="flex flex-col gap-3 pt-1">
+          <li class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+            <h3 class="text-sm font-semibold text-slate-900">False Positives (Legitimate Mail Blocked)</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Strict heuristic or DMARC policies can quarantine valid invoices or client emails, requiring manual review.</p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm font-semibold text-slate-900">Evolving Adversarial Phishing</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Attackers use AI-generated spear phishing and compromised legitimate accounts to bypass static rules.</p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm font-semibold text-slate-900">Delivery Latency Overhead</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Deep attachment sandboxing and URL detonation add processing delay during peak mail bursts.</p>
+          </li>
+          <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm font-semibold text-slate-900">Maintenance &amp; Model Retraining Cost</h3>
+            <p class="text-xs text-slate-600 mt-0.5">Requires continuous updates to threat feeds, allowlists, and ML training datasets to prevent drift.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="col-span-6">
+        <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-slate-100">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQfCsKB9jm6Udc0KyxFhop5FlsQRmu7wmGkEuc2WosZiWQkUwmI-svET4opTaKjlucI7ctuQQWuYDZ_mTERNrEDxeLTWbtU7xo6hLpezWO_ouC5-HJv89Ih6DoIaxyDJgwMhwyfpuM9xIZlJF6xC4H_TakXd1NTLiHoiMhyxu23cXM852Fe3nYdtf57hZJk4rYJo4UDG8HPstjZCR3jhLv9X5Myp2e4Dd7FWNhAPhxBa6t3caZJQOTKZ8q1xGtFiE" alt="Network administrator reviewing quarantined email logs and server latency" class="w-full h-[430px] object-cover" data-stitch-original-src="54145145ad6e0c15===../images/slide_06_disadvantage.jpg">
+        </div>
+      </div>
+    </main>
+
+    <footer class="flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-slate-500">
+      <span>Topic: E-mail Spam and Phishing Detection System</span>
+      <span>Slide 6 of 7 — Disadvantage</span>
+    </footer>
+  </div>
+
+
+</body></html>

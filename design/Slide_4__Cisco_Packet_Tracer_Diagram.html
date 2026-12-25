@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="w-[1280px] h-[720px] bg-white flex flex-col justify-between px-8 py-5 box-border overflow-hidden">
+    <header class="flex items-center justify-between border-b border-slate-200 pb-3">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold tracking-wide uppercase">Network Architecture</span>
+        <span class="text-slate-500 text-sm font-medium">E-mail Spam &amp; Phishing Detection System</span>
+      </div>
+      <span class="mono text-sm font-medium text-slate-500">04 / 07 · CISCO PACKET TRACER DIAGRAM</span>
+    </header>
+
+    <!-- Authentic Cisco Packet Tracer Desktop Window -->
+    <main class="flex-1 my-3 flex flex-col rounded-lg overflow-hidden border border-slate-400 shadow-md bg-[#E8EAED] select-none">
+      <!-- Window Title Bar -->
+      <div class="flex items-center justify-between px-3 py-1 bg-[#1B365D] text-white text-[11px]">
+        <div class="flex items-center gap-2">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none">
+            <rect width="16" height="16" rx="3" fill="#00BCEB"/>
+            <path d="M3 10V6M6 12V4M9 11V5M12 12V4M14 9V7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="font-semibold tracking-tight">Cisco Packet Tracer — Email_Spam_Phishing_Detection.pkt</span>
+        </div>
+        <div class="flex items-center gap-1.5 text-[10px] opacity-85">
+          <span class="px-1.5 py-0.5 rounded bg-white/10">Logical</span>
+          <span class="px-1.5 py-0.5 rounded bg-emerald-500/80 text-white font-semibold">LIVE</span>
+        </div>
+      </div>
+
+      <!-- Classic Menu Bar -->
+      <div class="flex items-center gap-4 px-3 py-1 bg-[#F3F4F6] border-b border-slate-300 text-[11px] text-slate-700">
+        <span>File</span><span>Edit</span><span>Options</span><span>View</span><span>Tools</span><span>Extensions</span><span>Window</span><span>Help</span>
+      </div>
+
+      <!-- Main Toolbar + Scenario Selector -->
+      <div class="flex items-center justify-between px-3 py-1.5 bg-[#E5E7EB] border-b border-slate-300">
+        <div class="flex items-center gap-1.5">
+          <!-- File & Edit icons -->
+          <div class="flex items-center gap-1 pr-2 border-r border-slate-300">
+            <span class="w-5 h-5 rounded bg-white border border-slate-300 flex items-center justify-center text-slate-600" title="New">
+              <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 2h5l3 3v9H4V2z"/><path d="M9 2v3h3"/></svg>
+            </span>
+            <span class="w-5 h-5 rounded bg-white border border-slate-300 flex items-center justify-center text-slate-600" title="Save">
+              <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 2h8l2 2v10H3V2z"/><path d="M5 2v4h5V2M5 10h6v4H5z"/></svg>
+            </span>
+            <span class="w-5 h-5 rounded bg-white border border-slate-300 flex items-center justify-center text-slate-600" title="Zoom">
+              <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            </span>
+          </div>
+          <!-- Simple PDU / Complex PDU -->
+          <div class="flex items-center gap-1.5 pl-1">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-semibold text-slate-700">
+              <span class="inline-block w-3 h-2 bg-emerald-500 border border-slate-600 rounded-[1px]"></span>
+              Add Simple PDU (P)
+            </span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-medium text-slate-600">
+              <span class="inline-block w-3 h-2 bg-amber-400 border border-slate-600 rounded-[1px]"></span>
+              Complex PDU
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="traffic-type" class="text-[11px] font-semibold text-slate-700">Test Traffic:</label>
+          <select id="traffic-type" aria-label="Email traffic type" class="px-2 py-0.5 rounded bg-white border border-slate-400 text-[11px] font-medium text-slate-800 cursor-pointer">
+            <option value="legit">Legitimate Email (SMTP/25 · SPF/DKIM Pass)</option>
+            <option value="phish">Phishing Email (Spoofed Domain · DMARC Fail)</option>
+            <option value="spam">Bulk Spam (Blacklisted IP · ASA Drop)</option>
+          </select>
+          <div id="sim-status" class="mono text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-600 text-white">
+            RUNNING · SMTP/25
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Mode Bar (Logical / Physical | Realtime / Simulation) -->
+      <div class="flex items-center justify-between px-3 py-1 bg-[#DCE0E5] border-b border-slate-300 text-[11px]">
+        <div class="flex items-center gap-1">
+          <span class="px-2.5 py-0.5 rounded-t bg-white border border-b-0 border-slate-300 font-semibold text-slate-800">Logical</span>
+          <span class="px-2.5 py-0.5 rounded-t bg-slate-200/70 text-slate-600">Physical</span>
+          <span class="ml-3 text-[10px] text-slate-600 mono">[Root] &gt; Email_Filter_Topology</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="mono text-[10px] text-slate-700">Time: <strong id="sim-time">0.000 sec</strong></span>
+          <div class="flex items-center rounded overflow-hidden border border-slate-400">
+            <span class="px-2 py-0.5 bg-slate-200 text-slate-600 text-[10px]">Realtime</span>
+            <span class="px-2 py-0.5 bg-[#0078D7] text-white font-semibold text-[10px]">Simulation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Split: Logical Topology Canvas + Simulation Panel -->
+      <div class="flex-1 flex min-h-0">
+        <!-- Logical Canvas -->
+        <div class="flex-1 bg-white relative flex items-center justify-center overflow-hidden border-r border-slate-300">
+          <svg id="pt-svg" viewBox="0 0 840 390" class="w-full h-full" role="img" aria-label="Live Cisco Packet Tracer simulation">
+            <defs>
+              <pattern id="pt-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#F1F5F9" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="840" height="390" fill="url(#pt-grid)" />
+
+            <!-- Packet Tracer Subnet Clusters -->
+            <rect x="18" y="18" width="224" height="354" rx="8" fill="#F8FAFC" fill-opacity="0.85" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+            <text x="28" y="36" font-size="10" font-weight="700" fill="#475569">Sender LAN · 192.168.1.0/24</text>
+
+            <rect x="260" y="18" width="320" height="354" rx="8" fill="#EFF6FF" fill-opacity="0.65" stroke="#93C5FD" stroke-dasharray="4 3"/>
+            <text x="270" y="36" font-size="10" font-weight="700" fill="#1E40AF">Perimeter ASA &amp; DMZ · 192.168.10.0/24</text>
+
+            <rect x="598" y="18" width="224" height="354" rx="8" fill="#F0FDF4" fill-opacity="0.7" stroke="#86EFAC" stroke-dasharray="4 3"/>
+            <text x="608" y="36" font-size="10" font-weight="700" fill="#166534">Receiver LAN · 192.168.2.0/24</text>
+
+            <!-- Physical Links -->
+            <!-- Sender-PC (80,105) -> Switch0 (170,195) -->
+            <line x1="80" y1="105" x2="170" y2="195" stroke="#1E293B" stroke-width="2"/>
+            <!-- Switch0 (170,195) -> Router0 (170,295) -->
+            <line x1="170" y1="195" x2="170" y2="295" stroke="#1E293B" stroke-width="2"/>
+            <!-- Router0 (170,295) -> ASA 5505 (335,295) Serial DCE Red Lightning Link -->
+            <path d="M 196 295 L 240 295 L 250 286 L 260 304 L 270 295 L 308 295" fill="none" stroke="#DC2626" stroke-width="2.2"/>
+            <!-- ASA 5505 (335,295) -> Mail-Server (420,125) -->
+            <line x1="335" y1="295" x2="420" y2="125" stroke="#1E293B" stroke-width="2"/>
+            <!-- Mail-Server (420,125) -> Router1 (510,295) -->
+            <line x1="420" y1="125" x2="510" y2="295" stroke="#1E293B" stroke-width="2"/>
+            <!-- ASA 5505 (335,295) -> Router1 (510,295) -->
+            <line x1="362" y1="295" x2="484" y2="295" stroke="#1E293B" stroke-width="2"/>
+            <!-- Router1 (510,295) -> Switch1 (665,195) -->
+            <line x1="510" y1="295" x2="665" y2="195" stroke="#1E293B" stroke-width="2"/>
+            <!-- Switch1 (665,195) -> Receiver-PC (755,105) -->
+            <line x1="665" y1="195" x2="755" y2="105" stroke="#1E293B" stroke-width="2"/>
+
+            <!-- Packet Tracer Green Link Status Triangles -->
+            <polygon points="104,125 112,127 106,133" fill="#16A34A"/>
+            <polygon points="146,167 140,173 148,175" fill="#16A34A"/>
+            <polygon points="170,218 166,225 174,225" fill="#16A34A"/>
+            <polygon points="170,266 166,259 174,259" fill="#16A34A"/>
+            <polygon points="208,295 215,291 215,299" fill="#16A34A"/>
+            <polygon points="300,295 293,291 293,299" fill="#16A34A"/>
+            <polygon points="350,262 346,269 354,268" fill="#16A34A"/>
+            <polygon points="402,160 398,153 406,154" fill="#16A34A"/>
+            <polygon points="438,160 434,153 442,154" fill="#16A34A"/>
+            <polygon points="492,262 488,269 496,268" fill="#16A34A"/>
+            <polygon points="370,295 377,291 377,299" fill="#16A34A"/>
+            <polygon points="476,295 469,291 469,299" fill="#16A34A"/>
+            <polygon points="540,275 535,281 543,281" fill="#16A34A"/>
+            <polygon points="635,215 628,216 633,222" fill="#16A34A"/>
+            <polygon points="688,172 682,174 687,180" fill="#16A34A"/>
+            <polygon points="732,128 726,130 731,136" fill="#16A34A"/>
+
+            <!-- Interface Port Labels -->
+            <text x="108" y="122" font-size="8.5" class="mono" fill="#475569">Fa0</text>
+            <text x="130" y="182" font-size="8.5" class="mono" fill="#475569">Fa0/1</text>
+            <text x="178" y="232" font-size="8.5" class="mono" fill="#475569">Fa0/24</text>
+            <text x="178" y="264" font-size="8.5" class="mono" fill="#475569">Gig0/0</text>
+            <text x="206" y="286" font-size="8.5" class="mono" fill="#B91C1C">Se0/0/0</text>
+            <text x="276" y="286" font-size="8.5" class="mono" fill="#B91C1C">Eth0/0</text>
+            <text x="356" y="256" font-size="8.5" class="mono" fill="#475569">Eth0/2</text>
+            <text x="382" y="176" font-size="8.5" class="mono" fill="#475569">Fa0</text>
+            <text x="444" y="176" font-size="8.5" class="mono" fill="#475569">Fa1</text>
+            <text x="498" y="256" font-size="8.5" class="mono" fill="#475569">Gig0/2</text>
+            <text x="372" y="311" font-size="8.5" class="mono" fill="#475569">Eth0/1</text>
+            <text x="448" y="311" font-size="8.5" class="mono" fill="#475569">Gig0/0</text>
+            <text x="538" y="266" font-size="8.5" class="mono" fill="#475569">Gig0/1</text>
+            <text x="615" y="210" font-size="8.5" class="mono" fill="#475569">Fa0/24</text>
+            <text x="692" y="182" font-size="8.5" class="mono" fill="#475569">Fa0/1</text>
+            <text x="728" y="118" font-size="8.5" class="mono" fill="#475569">Fa0</text>
+
+            <!-- Devices (Authentic Packet Tracer Icons) -->
+            <!-- Sender-PC -->
+            <g transform="translate(80,105)">
+              <text x="0" y="-42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Sender-PC</text>
+              <text x="0" y="-30" text-anchor="middle" font-size="9.5" class="mono" fill="#475569">192.168.1.10</text>
+              <rect x="-20" y="-22" width="40" height="28" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+              <rect x="-16" y="-18" width="32" height="20" fill="#2563EB"/>
+              <rect x="-6" y="6" width="12" height="5" fill="#64748B"/>
+              <rect x="-14" y="11" width="28" height="4" rx="1" fill="#475569"/>
+            </g>
+
+            <!-- Switch0 (2960-24TT) -->
+            <g transform="translate(170,195)">
+              <polygon points="-24,-10 24,-10 28,-3 28,11 -20,11 -24,4" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.5"/>
+              <path d="M-12,-4 L10,-4 M10,-4 L6,-7 M10,-4 L6,-1 M12,4 L-10,4 M-10,4 L-6,1 M-10,4 L-6,7" stroke="#FFFFFF" stroke-width="1.4" fill="none"/>
+              <text x="0" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Switch0</text>
+            </g>
+
+            <!-- Router0 (2911) -->
+            <g transform="translate(170,295)">
+              <ellipse cx="0" cy="6" rx="23" ry="11" fill="#0369A1" stroke="#0C4A6E" stroke-width="1.5"/>
+              <rect x="-23" y="-6" width="46" height="12" fill="#0369A1"/>
+              <ellipse cx="0" cy="-6" rx="23" ry="11" fill="#0EA5E9" stroke="#0C4A6E" stroke-width="1.5"/>
+              <path d="M-10,-9 L10,-3 M10,-9 L-10,-3" stroke="#FFFFFF" stroke-width="1.8"/>
+              <text x="0" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Router0</text>
+              <text x="0" y="42" text-anchor="middle" font-size="9.5" class="mono" fill="#475569">192.168.1.1</text>
+            </g>
+
+            <!-- ASA 5505 Firewall -->
+            <g transform="translate(335,295)">
+              <rect x="-25" y="-17" width="50" height="34" rx="3" fill="#B91C1C" stroke="#7F1D1D" stroke-width="1.5"/>
+              <path d="M-25,-6 L25,-6 M-25,6 L25,6 M-8,-17 L-8,-6 M8,-17 L8,-6 M0,-6 L0,6 M-12,6 L-12,17 M12,6 L12,17" stroke="#FCA5A5" stroke-width="1.2"/>
+              <text x="0" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">ASA 5505</text>
+              <text x="0" y="42" text-anchor="middle" font-size="9.5" class="mono" fill="#475569">ACL + SMTP</text>
+            </g>
+
+            <!-- Mail-Server (DMZ) -->
+            <g transform="translate(420,125)">
+              <text x="0" y="-44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Mail-Server (DMZ)</text>
+              <text x="0" y="-32" text-anchor="middle" font-size="9.5" class="mono" fill="#475569">192.168.10.2</text>
+              <rect x="-18" y="-26" width="36" height="52" rx="3" fill="#1E40AF" stroke="#1E3A8A" stroke-width="1.5"/>
+              <line x1="-11" y1="-15" x2="11" y2="-15" stroke="#93C5FD" stroke-width="2"/>
+              <line x1="-11" y1="-7" x2="11" y2="-7" stroke="#93C5FD" stroke-width="2"/>
+              <line x1="-11" y1="1" x2="11" y2="1" stroke="#93C5FD" stroke-width="2"/>
+              <circle cx="8" cy="14" r="2.8" fill="#4ADE80"/>
+            </g>
+
+            <!-- Router1 (2911) -->
+            <g transform="translate(510,295)">
+              <ellipse cx="0" cy="6" rx="23" ry="11" fill="#0369A1" stroke="#0C4A6E" stroke-width="1.5"/>
+              <rect x="-23" y="-6" width="46" height="12" fill="#0369A1"/>
+              <ellipse cx="0" cy="-6" rx="23" ry="11" fill="#0EA5E9" stroke="#0C4A6E" stroke-width="1.5"/>
+              <path d="M-10,-9 L10,-3 M10,-9 L-10,-3" stroke="#FFFFFF" stroke-width="1.8"/>
+              <text x="0" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Router1</text>
+              <text x="0" y="42" text-anchor="middle" font-size="9.5" class="mono" fill="#475569">192.168.2.1</text>
+            </g>
+
+            <!-- Switch1 (2960-24TT) -->
+            <g transform="translate(665,195)">
+              <polygon points="-24,-10 24,-10 28,-3 28,11 -20,11 -24,4" fill="#0284C7" stroke="#0C4A6E" stroke-width="1.5"/>
+              <path d="M-12,-4 L10,-4 M10,-4 L6,-7 M10,-4 L6,-1 M12,4 L-10,4 M-10,4 L-6,1 M-10,4 L-6,7" stroke="#FFFFFF" stroke-width="1.4" fill="none"/>
+              <text x="0" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Switch1</text>
+            </g>
+
+            <!-- Receiver-PC -->
+            <g transform="translate(755,105)">
+              <text x="0" y="-42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F172A">Receiver-PC</text>
+              <text x="0" y="-30" text-anchor="middle" font-size="9.5" class="mono" fill="#475569">192.168.2.20</text>
+              <rect x="-20" y="-22" width="40" height="28" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.5"/>
+              <rect x="-16" y="-18" width="32" height="20" fill="#10B981"/>
+              <rect x="-6" y="6" width="12" height="5" fill="#64748B"/>
+              <rect x="-14" y="11" width="28" height="4" rx="1" fill="#475569"/>
+            </g>
+
+            <!-- Live Animated Packet Tracer PDU Envelope -->
+            <g id="packet-node" transform="translate(80,105)">
+              <rect x="-13" y="-9" width="26" height="18" rx="2" fill="#16A34A" stroke="#1E293B" stroke-width="1.5"/>
+              <path d="M-12,-8 L0,2 L12,-8" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+            </g>
+
+            <!-- Packet Tracer Drop/Quarantine X Badge -->
+            <g id="block-alert" transform="translate(420,75)" style="display:none;">
+              <rect x="-58" y="-11" width="116" height="20" rx="4" fill="#DC2626" stroke="#7F1D1D" stroke-width="1"/>
+              <text x="0" y="3" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">DROPPED / QUARANTINED</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right-Hand Cisco Packet Tracer Simulation Panel -->
+        <aside class="w-[335px] bg-[#ECEEF2] flex flex-col justify-between p-2.5 text-[11px]">
+          <div class="flex flex-col min-h-0 flex-1">
+            <div class="flex items-center justify-between pb-1.5 border-b border-slate-300">
+              <span class="font-bold text-slate-800">Simulation Panel</span>
+              <span id="hop-counter" class="mono text-[10px] font-semibold text-blue-700">Event 1/8</span>
+            </div>
+
+            <div class="mt-1.5 font-semibold text-slate-700 text-[10px] uppercase tracking-wide">Event List</div>
+            <div class="mt-1 flex-1 bg-white border border-slate-400 rounded-sm overflow-hidden flex flex-col">
+              <div class="grid grid-cols-12 bg-[#E5E7EB] border-b border-slate-300 px-1.5 py-1 text-[9.5px] font-bold text-slate-700">
+                <span class="col-span-2">Time</span>
+                <span class="col-span-3">Last Dev</span>
+                <span class="col-span-3">At Dev</span>
+                <span class="col-span-2">Type</span>
+                <span class="col-span-2 text-center">Info</span>
+              </div>
+              <div id="event-list-body" class="flex-1 overflow-hidden divide-y divide-slate-200 mono text-[9.5px] text-slate-800">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Play Controls -->
+            <div class="mt-2 bg-[#E5E7EB] border border-slate-300 rounded-sm p-1.5">
+              <div class="text-[9.5px] font-semibold text-slate-600 mb-1">Play Controls</div>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="btn-back" type="button" class="px-2 py-1 rounded-sm bg-white border border-slate-400 text-[10px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                  ◀ Back
+                </button>
+                <button id="btn-toggle" type="button" class="px-2 py-1 rounded-sm bg-[#0078D7] border border-[#005A9E] text-[10px] font-semibold text-white hover:bg-[#006CBE] cursor-pointer">
+                  Pause
+                </button>
+                <button id="btn-forward" type="button" class="px-2 py-1 rounded-sm bg-white border border-slate-400 text-[10px] font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                  Forward ▶
+                </button>
+              </div>
+            </div>
+
+            <!-- Live PDU Inspection Detail -->
+            <div class="mt-2 bg-slate-900 text-slate-100 rounded-sm p-2">
+              <div class="flex items-center justify-between text-[9.5px] border-b border-slate-700 pb-1 mb-1">
+                <span class="mono font-semibold text-emerald-400">PDU INSPECTION</span>
+                <span id="pdu-layer" class="mono text-slate-400">L7 · SMTP</span>
+              </div>
+              <div id="pdu-detail" class="mono text-[10px] leading-snug text-slate-200">
+                Sender-PC (192.168.1.10) → Originating SMTP/25 session
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bottom Packet Tracer Device Palette Bar -->
+      <div class="flex items-center justify-between px-3 py-1.5 bg-[#DCE0E5] border-t border-slate-300 text-[10px] text-slate-700">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-white border border-slate-400 font-semibold text-blue-800">Network Devices</span>
+          <span class="px-2 py-0.5 rounded bg-slate-200 border border-slate-300">End Devices</span>
+          <span class="px-2 py-0.5 rounded bg-slate-200 border border-slate-300">Connections ⚡</span>
+          <span class="text-slate-400">|</span>
+          <span class="mono px-1.5 py-0.5 rounded bg-white border border-slate-300">2911</span>
+          <span class="mono px-1.5 py-0.5 rounded bg-white border border-slate-300">2960-24TT</span>
+          <span class="mono px-1.5 py-0.5 rounded bg-white border border-slate-300">ASA 5505</span>
+          <span class="mono px-1.5 py-0.5 rounded bg-white border border-slate-300">PC-PT</span>
+          <span class="mono px-1.5 py-0.5 rounded bg-white border border-slate-300">Server-PT</span>
+        </div>
+        <span class="mono text-[10px] text-slate-600">Visible Events: SMTP, TCP, DNS</span>
+      </div>
+    </main>
+
+    <footer class="flex items-center justify-between border-t border-slate-200 pt-2.5 text-xs text-slate-500">
+      <span>Topic: E-mail Spam and Phishing Detection System</span>
+      <span>Slide 4 of 7 — Cisco Packet Tracer Live Simulation</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const hopsLegit = [
+        { x: 80, y: 105, time: '0.000', last: '--', at: 'Sender-PC', type: 'SMTP', info: 'SYN', layer: 'L7 · SMTP', detail: 'Sender-PC (192.168.1.10) → Originating SMTP/25 email packet' },
+        { x: 170, y: 195, time: '0.012', last: 'Sender-PC', at: 'Switch0', type: 'TCP', info: 'FWD', layer: 'L2 · 802.3', detail: 'Switch0 Fa0/1 → Forwarding frame to gateway Router0' },
+        { x: 170, y: 295, time: '0.024', last: 'Switch0', at: 'Router0', type: 'SMTP', info: 'RTE', layer: 'L3 · IPv4', detail: 'Router0 Gig0/0 → Routing over WAN Se0/0/0 to ASA 5505' },
+        { x: 335, y: 295, time: '0.048', last: 'Router0', at: 'ASA 5505', type: 'SMTP', info: 'ACL', layer: 'L4 · FW', detail: 'ASA 5505 Eth0/0 → ACL permit tcp any eq 25; forwarding to DMZ' },
+        { x: 420, y: 125, time: '0.072', last: 'ASA 5505', at: 'Mail-Server', type: 'SMTP', info: 'PASS', layer: 'L7 · DMARC', detail: 'Mail-Server (192.168.10.2) → SPF, DKIM & DMARC PASS' },
+        { x: 510, y: 295, time: '0.095', last: 'Mail-Server', at: 'Router1', type: 'SMTP', info: 'RTE', layer: 'L3 · IPv4', detail: 'Router1 Gig0/0 → Forwarding verified mail to 192.168.2.0/24' },
+        { x: 665, y: 195, time: '0.108', last: 'Router1', at: 'Switch1', type: 'TCP', info: 'FWD', layer: 'L2 · 802.3', detail: 'Switch1 Fa0/24 → Switching frame to Receiver-PC Fa0/1' },
+        { x: 755, y: 105, time: '0.120', last: 'Switch1', at: 'Receiver-PC', type: 'SMTP', info: 'OK', layer: 'L7 · POP3', detail: 'Receiver-PC (192.168.2.20) → Clean email DELIVERED to Inbox' }
+      ];
+
+      const hopsPhish = [
+        { x: 80, y: 105, time: '0.000', last: '--', at: 'Sender-PC', type: 'SMTP', info: 'SYN', layer: 'L7 · SMTP', detail: 'Sender-PC → Sending spoofed PayPal login phishing email' },
+        { x: 170, y: 195, time: '0.014', last: 'Sender-PC', at: 'Switch0', type: 'TCP', info: 'FWD', layer: 'L2 · 802.3', detail: 'Switch0 Fa0/1 → Forwarding frame to gateway Router0' },
+        { x: 170, y: 295, time: '0.028', last: 'Switch0', at: 'Router0', type: 'SMTP', info: 'RTE', layer: 'L3 · IPv4', detail: 'Router0 → Routing over WAN Se0/0/0 to ASA 5505' },
+        { x: 335, y: 295, time: '0.052', last: 'Router0', at: 'ASA 5505', type: 'SMTP', info: 'INSP', layer: 'L4 · FW', detail: 'ASA 5505 → Deep SMTP header inspection; forwarding to DMZ' },
+        { x: 420, y: 125, time: '0.078', last: 'ASA 5505', at: 'Mail-Server', type: 'SMTP', info: 'DROP', layer: 'L7 · DMARC', detail: 'Mail-Server → DMARC FAIL + Phishing URL! QUARANTINED' }
+      ];
+
+      const hopsSpam = [
+        { x: 80, y: 105, time: '0.000', last: '--', at: 'Sender-PC', type: 'SMTP', info: 'SYN', layer: 'L7 · SMTP', detail: 'Sender-PC → Sending bulk unsolicited spam campaign' },
+        { x: 170, y: 195, time: '0.011', last: 'Sender-PC', at: 'Switch0', type: 'TCP', info: 'FWD', layer: 'L2 · 802.3', detail: 'Switch0 Fa0/1 → Forwarding frame to gateway Router0' },
+        { x: 170, y: 295, time: '0.025', last: 'Switch0', at: 'Router0', type: 'SMTP', info: 'RTE', layer: 'L3 · IPv4', detail: 'Router0 → Routing over WAN Se0/0/0 to ASA 5505' },
+        { x: 335, y: 295, time: '0.049', last: 'Router0', at: 'ASA 5505', type: 'SMTP', info: 'DROP', layer: 'L4 · ACL', detail: 'ASA 5505 → DNSBL IP Blacklist Match! PACKET DROPPED' }
+      ];
+
+      let running = true;
+      let mode = 'legit';
+      let step = 0;
+
+      const packet = document.getElementById('packet-node');
+      const packetRect = packet.querySelector('rect');
+      const blockAlert = document.getElementById('block-alert');
+      const statusPill = document.getElementById('sim-status');
+      const eventListBody = document.getElementById('event-list-body');
+      const hopCounter = document.getElementById('hop-counter');
+      const simTime = document.getElementById('sim-time');
+      const pduLayer = document.getElementById('pdu-layer');
+      const pduDetail = document.getElementById('pdu-detail');
+      const btnToggle = document.getElementById('btn-toggle');
+      const btnBack = document.getElementById('btn-back');
+      const btnForward = document.getElementById('btn-forward');
+      const trafficSelect = document.getElementById('traffic-type');
+
+      function getHops() {
+        return mode === 'legit' ? hopsLegit : mode === 'phish' ? hopsPhish : hopsSpam;
+      }
+
+      function renderStep() {
+        const hops = getHops();
+        const cur = hops[step];
+        packet.setAttribute('transform', 'translate(' + cur.x + ',' + cur.y + ')');
+        packetRect.setAttribute('fill', mode === 'legit' ? '#16A34A' : mode === 'phish' ? '#DC2626' : '#D97706');
+        hopCounter.textContent = 'Event ' + (step + 1) + '/' + hops.length;
+        simTime.textContent = cur.time + ' sec';
+        pduLayer.textContent = cur.layer;
+        pduDetail.textContent = cur.detail;
+
+        // Render Event List rows up to current step
+        eventListBody.innerHTML = '';
+        for (let i = 0; i <= step; i++) {
+          const h = hops[i];
+          const row = document.createElement('div');
+          const isCurrent = i === step;
+          const isDrop = h.info === 'DROP';
+          row.className = 'grid grid-cols-12 px-1.5 py-1 items-center ' + (isCurrent ? 'bg-blue-50 font-semibold' : '');
+          row.innerHTML =
+            '<span class="col-span-2">' + h.time + '</span>' +
+            '<span class="col-span-3 truncate">' + h.last + '</span>' +
+            '<span class="col-span-3 truncate">' + h.at + '</span>' +
+            '<span class="col-span-2">' + h.type + '</span>' +
+            '<span class="col-span-2 text-center font-bold ' + (isDrop ? 'text-red-600' : h.info === 'OK' || h.info === 'PASS' ? 'text-emerald-600' : 'text-blue-700') + '">' + h.info + '</span>';
+          eventListBody.appendChild(row);
+        }
+
+        if (step === hops.length - 1) {
+          if (mode === 'legit') {
+            blockAlert.style.display = 'none';
+            statusPill.textContent = 'DELIVERED · CLEAN MAIL';
+            statusPill.className = 'mono text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-600 text-white';
+          } else {
+            blockAlert.style.display = 'block';
+            blockAlert.setAttribute('transform', 'translate(' + cur.x + ',' + (cur.y - 44) + ')');
+            statusPill.textContent = mode === 'phish' ? 'QUARANTINED · PHISHING' : 'DROPPED · SPAM';
+            statusPill.className = 'mono text-[10px] font-semibold px-2 py-0.5 rounded bg-red-600 text-white';
+          }
+        } else {
+          blockAlert.style.display = 'none';
+          statusPill.textContent = 'RUNNING · SMTP/25';
+          statusPill.className = 'mono text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-600 text-white';
+        }
+      }
+
+      function tick() {
+        if (!running) return;
+        const hops = getHops();
+        renderStep();
+        step = (step + 1) % hops.length;
+      }
+
+      btnToggle.addEventListener('click', () => {
+        running = !running;
+        btnToggle.textContent = running ? 'Pause' : 'Auto Play';
+      });
+
+      btnForward.addEventListener('click', () => {
+        running = false;
+        btnToggle.textContent = 'Auto Play';
+        const hops = getHops();
+        step = (step + 1) % hops.length;
+        renderStep();
+      });
+
+      btnBack.addEventListener('click', () => {
+        running = false;
+        btnToggle.textContent = 'Auto Play';
+        const hops = getHops();
+        step = (step - 1 + hops.length) % hops.length;
+        renderStep();
+      });
+
+      trafficSelect.addEventListener('change', (e) => {
+        mode = e.target.value;
+        step = 0;
+        renderStep();
+      });
+
+      packet.style.transition = 'transform 650ms ease-in-out';
+      renderStep();
+      step = 1;
+      setInterval(tick, 1050);
+    })();
+  </script>
+</body>
+</html>

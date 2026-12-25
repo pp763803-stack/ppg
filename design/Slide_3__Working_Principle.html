@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'DM Sans', sans-serif; }
+    h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <div class="w-[1280px] h-[720px] bg-white flex flex-col justify-between p-12 box-border overflow-hidden">
+    <header class="flex items-center justify-between border-b border-slate-200 pb-4">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold tracking-wide uppercase">Detection Pipeline</span>
+        <span class="text-slate-500 text-sm font-medium">E-mail Spam &amp; Phishing Detection System</span>
+      </div>
+      <span class="mono text-sm font-medium text-slate-500">03 / 07 · WORKING PRINCIPLE</span>
+    </header>
+
+    <main class="flex flex-col gap-4 my-auto">
+      <div class="flex items-end justify-between">
+        <div>
+          <h2 class="text-3xl font-bold text-slate-900">Multi-Stage Filtering Working Principle</h2>
+          <p class="text-sm text-slate-600 mt-1">Tap any stage below to inspect how incoming SMTP messages are verified in under 150ms.</p>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button id="btn-prev-step" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">◀ Prev</button>
+          <button type="button" data-step-btn="0" class="step-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm cursor-pointer transition-colors">Step 1</button>
+          <button type="button" data-step-btn="1" class="step-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors">Step 2</button>
+          <button type="button" data-step-btn="2" class="step-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors">Step 3</button>
+          <button type="button" data-step-btn="3" class="step-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors">Step 4</button>
+          <button id="btn-next-step" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">Next ▶</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-4">
+        <button type="button" data-step="0" class="step-card text-left flex flex-col rounded-2xl overflow-hidden bg-blue-50 border-2 border-blue-600 ring-2 ring-blue-100 shadow-sm cursor-pointer transition-all">
+          <div class="h-[168px] w-full bg-slate-200 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAloo3mGG1GxltwrR9Ka7s3dt_JP0f5Y8aupKHF8RC5cQ4VJxSZhp657oj2uUR3AERjzHv89u6p49HhVHkDkiQL6YY1aUTU_bHnECazrszR1qaO3HBuqz6tP9LojHnkvaiDm4NmK9NskU_oe5DP_IiBqxvMso0Cgvsf3zEP3hlvJVDw1blUe7gCy2YSh1m3_ah-ahNBCnX5xXy5626Z0nYt6z1BMHrFdVHj_41lfNlwsaLD2A" alt="Enterprise mail server rack for SPF, DKIM, and DMARC authentication" class="w-full h-full object-cover object-center" data-stitch-original-src="48e877ee8aea2c3e===../images/step1_auth.jpg">
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col gap-1">
+            <span class="mono text-[11px] font-semibold text-blue-700">STEP 1 · AUTHENTICATION</span>
+            <h3 class="text-base font-bold text-slate-900">SPF, DKIM &amp; DMARC</h3>
+            <p class="text-xs text-slate-700 leading-snug">Verifies sender IP records and cryptographic email signatures at the mail gateway.</p>
+          </div>
+        </button>
+
+        <button type="button" data-step="1" class="step-card text-left flex flex-col rounded-2xl overflow-hidden bg-amber-50/45 border border-amber-200 hover:border-amber-500 shadow-sm cursor-pointer transition-all">
+          <div class="h-[168px] w-full bg-slate-200 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6P1idYsypqK7ps3NetY8cISTh71Io8ZtWn1A1LQWU-NsRRPAdvUPaJEqI7r_DUa7Pq8rPvnF02sAGi_GsAa7HF7ZbQfuPXQcmWcHV3rkPbSelZjxtvkt30ql6fLS322FkwYv0kPZdnbpv1MdhV6-PfKyhNyfJDhVc0FuPRmfPG0tVkeKcwQ07-jW1tpqEjivaZ2V4x6RCmHfd5tYT-VbrCmoOkB5j3zpdEV9QONQ2GSIGgA" alt="Laptop displaying domain reputation and URL safety inspection report" class="w-full h-full object-cover object-center" data-stitch-original-src="97c25189ed39a17f===../images/step2_urls.jpg">
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col gap-1">
+            <span class="mono text-[11px] font-semibold text-amber-700">STEP 2 · URL INSPECTION</span>
+            <h3 class="text-base font-bold text-slate-900">Link &amp; Domain Check</h3>
+            <p class="text-xs text-slate-700 leading-snug">Scans embedded hyperlinks against real-time threat feeds and domain-age blacklists.</p>
+          </div>
+        </button>
+
+        <button type="button" data-step="2" class="step-card text-left flex flex-col rounded-2xl overflow-hidden bg-indigo-50/45 border border-indigo-200 hover:border-indigo-500 shadow-sm cursor-pointer transition-all">
+          <div class="h-[168px] w-full bg-slate-200 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrANwN6OwK_NpJWsUhDG_V-vahQitdtF-egsAdUKRUAZCvjLYyX7rbRxqFCIns15vdlrwQ2Vr8id25rtXZNXfmkRRifcwQimbFkW3Cw5L98Nj0CS8e2vpp76GVOr1GDLo4h3lY4jCdGjyZVR3aNnsq8zkPU7fipPIWiAvde1yWF-9sIv_EIsnjtQQWiVJTUfNGzDUPM_hkmCuESC8QZsQyK9d-lh5JVZ12Buf2UPCKb7bofNvZkPFA" alt="Monitor showing machine learning text classification and spam probability metrics" class="w-full h-full object-cover object-center" data-stitch-original-src="4d7c59d1e13f071c===../images/step3_nlp_ml.jpg">
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col gap-1">
+            <span class="mono text-[11px] font-semibold text-indigo-700">STEP 3 · NLP &amp; ML</span>
+            <h3 class="text-base font-bold text-slate-900">Content Classification</h3>
+            <p class="text-xs text-slate-700 leading-snug">Analyzes urgency cues, spoofed brand language, and token patterns via ML models.</p>
+          </div>
+        </button>
+
+        <button type="button" data-step="3" class="step-card text-left flex flex-col rounded-2xl overflow-hidden bg-emerald-50/45 border border-emerald-200 hover:border-emerald-500 shadow-sm cursor-pointer transition-all">
+          <div class="h-[168px] w-full bg-slate-200 overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlQhZ99I0ejkpUveWOE19dd3cdwaMfqQr5ezz-pGOdn96K836b88NPslTYBYbwU1BMSDRI7h3WvA797aTKX1mmUoPk1wSlyJKYVHBaeajDahZRaSGgByGbvsxCk7_WrmViDoRZ8P6MKNGD0hLxLk-ZU6y_A_Pk2cb7SGx2dLzgGZzydLt1ighpFy14dJX_myN0qxx9UaBi0wwFQ2ef7zJb7kyA19NtsomHHMXafYdDjL3gz6GPqA" alt="Corporate email inbox with verified checkmarks and quarantine folder" class="w-full h-full object-cover object-center" data-stitch-original-src="4c413eb56c2f5ad8===../images/step4_action.jpg">
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col gap-1">
+            <span class="mono text-[11px] font-semibold text-emerald-700">STEP 4 · POLICY ACTION</span>
+            <h3 class="text-base font-bold text-slate-900">Inbox or Quarantine</h3>
+            <p class="text-xs text-slate-700 leading-snug">Routes verified mail to <strong>Inbox</strong>, holds suspicious mail in <strong>Quarantine</strong>, or drops spoofs.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Interactive Step Detail Inspector -->
+      <div id="detail-panel" class="rounded-2xl bg-blue-950 text-slate-100 p-4 flex items-center justify-between gap-6 border border-blue-800 transition-colors">
+        <div class="flex-1">
+          <div class="flex items-center gap-3 mb-1">
+            <span id="detail-badge" class="mono text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white">STEP 1 · AUTHENTICATION</span>
+            <span id="detail-proto" class="mono text-xs text-blue-200">DNS TXT · RSA-2048 · SMTP Envelope</span>
+          </div>
+          <p id="detail-desc" class="text-sm text-slate-100 leading-relaxed">
+            Checks whether the sending mail server IP is authorized in the domain&#39;s SPF record, validates the cryptographic DKIM signature on headers and body, and enforces DMARC alignment (p=reject / p=quarantine) to block domain spoofing.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0 border-l border-white/20 pl-6">
+          <div>
+            <div class="mono text-[10px] uppercase text-slate-300">Stage Latency</div>
+            <div id="detail-latency" class="mono text-lg font-bold text-emerald-300">~18 ms</div>
+          </div>
+          <div>
+            <div class="mono text-[10px] uppercase text-slate-300">Primary Catch</div>
+            <div id="detail-catch" class="text-xs font-semibold text-white max-w-[160px]">Spoofed sender domains &amp; forged headers</div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="flex items-center justify-between border-t border-slate-200 pt-4 text-xs text-slate-500">
+      <span>Topic: E-mail Spam and Phishing Detection System</span>
+      <span>Slide 3 of 7 — Working Principle</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const steps = [
+        {
+          badge: 'STEP 1 · AUTHENTICATION',
+          proto: 'DNS TXT · RSA-2048 · SMTP Envelope',
+          desc: 'Checks whether the sending mail server IP is authorized in the domain\'s SPF record, validates the cryptographic DKIM signature on headers and body, and enforces DMARC alignment (p=reject / p=quarantine) to block domain spoofing.',
+          latency: '~18 ms',
+          catchText: 'Spoofed sender domains & forged headers',
+          activeCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-blue-50 border-2 border-blue-600 ring-2 ring-blue-100 shadow-sm cursor-pointer transition-all',
+          idleCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-blue-50/45 border border-blue-200 hover:border-blue-500 shadow-sm cursor-pointer transition-all',
+          panelClass: 'rounded-2xl bg-blue-950 text-slate-100 p-4 flex items-center justify-between gap-6 border border-blue-800 transition-colors',
+          badgeClass: 'mono text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-600 text-white',
+          protoClass: 'mono text-xs text-blue-200'
+        },
+        {
+          badge: 'STEP 2 · URL INSPECTION',
+          proto: 'WHOIS · DNSBL · Sandbox HTTP Head',
+          desc: 'Extracts all embedded hyperlinks, unshortens redirects, checks domain registration age to flag lookalike typosquatting domains, and queries real-time phishing and malware threat feeds before delivery.',
+          latency: '~35 ms',
+          catchText: 'Credential-harvesting & homograph links',
+          activeCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-amber-50 border-2 border-amber-600 ring-2 ring-amber-100 shadow-sm cursor-pointer transition-all',
+          idleCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-amber-50/45 border border-amber-200 hover:border-amber-500 shadow-sm cursor-pointer transition-all',
+          panelClass: 'rounded-2xl bg-amber-950 text-slate-100 p-4 flex items-center justify-between gap-6 border border-amber-800 transition-colors',
+          badgeClass: 'mono text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-600 text-white',
+          protoClass: 'mono text-xs text-amber-200'
+        },
+        {
+          badge: 'STEP 3 · NLP & ML',
+          proto: 'Transformer / TF-IDF · Heuristic Scoring',
+          desc: 'Tokenizes subject lines and body text to detect social-engineering urgency, brand impersonation, hidden HTML text, and anomalous sender behavior, outputting a 0–100% spam and phishing probability score.',
+          latency: '~65 ms',
+          catchText: 'Zero-day phishing, BEC & bulk spam',
+          activeCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-indigo-50 border-2 border-indigo-600 ring-2 ring-indigo-100 shadow-sm cursor-pointer transition-all',
+          idleCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-indigo-50/45 border border-indigo-200 hover:border-indigo-500 shadow-sm cursor-pointer transition-all',
+          panelClass: 'rounded-2xl bg-indigo-950 text-slate-100 p-4 flex items-center justify-between gap-6 border border-indigo-800 transition-colors',
+          badgeClass: 'mono text-xs font-semibold px-2.5 py-0.5 rounded bg-indigo-600 text-white',
+          protoClass: 'mono text-xs text-indigo-200'
+        },
+        {
+          badge: 'STEP 4 · POLICY ACTION',
+          proto: 'MTA Routing · Quarantine Vault · SIEM Log',
+          desc: 'Combines authentication, URL, and ML scores against policy thresholds: clean mail (<20%) reaches the Inbox, suspicious mail (20–80%) is held in Quarantine, and confirmed threats (>80%) are dropped at the perimeter.',
+          latency: '~12 ms',
+          catchText: 'Enforces zero-trust mail delivery',
+          activeCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-emerald-50 border-2 border-emerald-600 ring-2 ring-emerald-100 shadow-sm cursor-pointer transition-all',
+          idleCard: 'step-card text-left flex flex-col rounded-2xl overflow-hidden bg-emerald-50/45 border border-emerald-200 hover:border-emerald-500 shadow-sm cursor-pointer transition-all',
+          panelClass: 'rounded-2xl bg-emerald-950 text-slate-100 p-4 flex items-center justify-between gap-6 border border-emerald-800 transition-colors',
+          badgeClass: 'mono text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-600 text-white',
+          protoClass: 'mono text-xs text-emerald-200'
+        }
+      ];
+
+      const cards = document.querySelectorAll('.step-card');
+      const pills = document.querySelectorAll('.step-pill');
+      const btnPrev = document.getElementById('btn-prev-step');
+      const btnNext = document.getElementById('btn-next-step');
+      const panelEl = document.getElementById('detail-panel');
+      const badgeEl = document.getElementById('detail-badge');
+      const protoEl = document.getElementById('detail-proto');
+      const descEl = document.getElementById('detail-desc');
+      const latencyEl = document.getElementById('detail-latency');
+      const catchEl = document.getElementById('detail-catch');
+
+      const activePills = [
+        'step-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm cursor-pointer transition-colors',
+        'step-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-600 text-white shadow-sm cursor-pointer transition-colors',
+        'step-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm cursor-pointer transition-colors',
+        'step-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white shadow-sm cursor-pointer transition-colors'
+      ];
+      const idlePill = 'step-pill px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer transition-colors';
+      let currentIdx = 0;
+
+      function selectStep(idx) {
+        currentIdx = idx;
+        const s = steps[idx];
+        panelEl.className = s.panelClass;
+        badgeEl.className = s.badgeClass;
+        protoEl.className = s.protoClass;
+        badgeEl.textContent = s.badge;
+        protoEl.textContent = s.proto;
+        descEl.textContent = s.desc;
+        latencyEl.textContent = s.latency;
+        catchEl.textContent = s.catchText;
+
+        cards.forEach((card, i) => {
+          card.className = i === idx ? steps[i].activeCard : steps[i].idleCard;
+        });
+        pills.forEach((pill, i) => {
+          pill.className = i === idx ? activePills[i] : idlePill;
+        });
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          selectStep(Number(card.getAttribute('data-step')));
+        });
+      });
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          selectStep(Number(pill.getAttribute('data-step-btn')));
+        });
+      });
+
+      btnPrev.addEventListener('click', () => {
+        selectStep((currentIdx - 1 + steps.length) % steps.length);
+      });
+
+      btnNext.addEventListener('click', () => {
+        selectStep((currentIdx + 1) % steps.length);
+      });
+    })();
+  </script>
+
+
+</body></html>
